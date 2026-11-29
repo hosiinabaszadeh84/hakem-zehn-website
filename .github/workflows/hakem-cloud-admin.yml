@@ -1,0 +1,61 @@
+name: مدیریت اعلان‌های حاکم ذهن
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: نوع پیام
+        type: choice
+        required: true
+        options: [notification, announcement, update, stop_notification]
+      title:
+        description: عنوان پیام
+        type: string
+      message:
+        description: متن پیام
+        type: string
+      phase:
+        description: فاز اعلان، صفر برای همه
+        type: choice
+        options: ['0', '1', '2', '3']
+        default: '0'
+      version_code:
+        description: کد نسخهٔ منتشرشده
+        type: string
+      version_name:
+        description: نام نسخهٔ منتشرشده
+        type: string
+      publish:
+        description: انتشار عمومی پس از بررسی
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: hakem-public-cloud-config
+  cancel-in-progress: false
+jobs:
+  admin:
+    if: github.repository == 'hosiinabaszadeh84/hakem-zehn-website' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Validate public payload
+        env:
+          HUB_OPERATION: ${{ inputs.operation }}
+          HUB_TITLE: ${{ inputs.title }}
+          HUB_MESSAGE: ${{ inputs.message }}
+          HUB_PHASE: ${{ inputs.phase }}
+          HUB_VERSION_CODE: ${{ inputs.version_code }}
+          HUB_VERSION_NAME: ${{ inputs.version_name }}
+        run: python3 config/update_cloud_hub.py config/hakem_cloud_hub.json
+      - name: Publish approved configuration
+        if: inputs.publish
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- config/hakem_cloud_hub.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git commit -m 'Update public Hakem Zehn announcement configuration'
+          git push origin HEAD:main
