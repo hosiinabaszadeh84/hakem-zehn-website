@@ -6,7 +6,7 @@ on:
         description: نوع پیام
         type: choice
         required: true
-        options: [notification, announcement, update, stop_notification]
+        options: [notification, announcement, update, stop_notification, stop_announcement, stop_update]
       title:
         description: عنوان پیام
         type: string
@@ -19,13 +19,13 @@ on:
         options: ['0', '1', '2', '3']
         default: '0'
       version_code:
-        description: کد نسخهٔ منتشرشده
+        description: کد نسخهٔ فعلاً منتشرشده در مایکت
         type: string
       version_name:
         description: نام نسخهٔ منتشرشده
         type: string
       publish:
-        description: انتشار عمومی پس از بررسی
+        description: ثبت عمومی تغییر در گیت‌هاب
         type: boolean
         default: false
 permissions:
@@ -47,7 +47,9 @@ jobs:
           HUB_PHASE: ${{ inputs.phase }}
           HUB_VERSION_CODE: ${{ inputs.version_code }}
           HUB_VERSION_NAME: ${{ inputs.version_name }}
-        run: python3 config/update_cloud_hub.py config/hakem_cloud_hub.json
+        run: |
+          python3 config/update_cloud_hub.py config/hakem_cloud_hub.json
+          git --no-pager diff -- config/hakem_cloud_hub.json
       - name: Publish approved configuration
         if: inputs.publish
         run: |

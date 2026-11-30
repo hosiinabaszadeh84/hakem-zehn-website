@@ -19,6 +19,12 @@ def update_config(config, values, now):
     operation = values.get("HUB_OPERATION")
     if operation == "stop_notification":
         config["broadcast_notification"] = {**(config.get("broadcast_notification") or {}), "active": False}
+    elif operation == "stop_announcement":
+        config["announcements"] = [
+            {**entry, "active": False} for entry in config.get("announcements", [])
+        ]
+    elif operation == "stop_update":
+        config["update"] = None
     else:
         title = required(values, "HUB_TITLE", 90)
         message = required(values, "HUB_MESSAGE", 600)
