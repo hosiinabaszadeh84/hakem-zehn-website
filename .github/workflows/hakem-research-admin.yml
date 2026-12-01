@@ -1,0 +1,59 @@
+name: مدیریت دریافت پژوهش حاکم ذهن
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: بررسی وضعیت، توقف یا فعال‌سازی
+        type: choice
+        options: [status, pause, resume]
+        required: true
+        default: status
+
+permissions: {}
+concurrency: hakem-research-admin
+
+jobs:
+  receiver:
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    steps:
+      - name: Research receiver control
+        env:
+          ACTION: ${{ inputs.action }}
+          RESEARCH_URL: ${{ vars.RESEARCH_URL }}
+          RESEARCH_ADMIN_KEY: ${{ secrets.RESEARCH_ADMIN_KEY }}
+        shell: bash
+        run: |
+          node <<'NODE'
+          const { createHmac } = require('node:crypto');
+          async function main() {
+            const { ACTION, RESEARCH_URL, RESEARCH_ADMIN_KEY } = process.env;
+            if (!['status', 'pause', 'resume'].includes(ACTION) ||
+                !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(RESEARCH_URL) ||
+                !RESEARCH_ADMIN_KEY || RESEARCH_ADMIN_KEY.length < 43) throw new Error('configuration');
+            const payload = JSON.stringify({ action: ACTION, issued_at: Date.now() });
+            const signature = createHmac('sha256', RESEARCH_ADMIN_KEY)
+              .update('research-admin-v1:' + payload).digest('base64').replaceAll('+', '-').replaceAll('/', '_');
+            const signal = AbortSignal.timeout(24000);
+            let reply = await fetch(RESEARCH_URL, {
+              method: 'POST', headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ operation: 'admin', payload, signature }), redirect: 'manual', signal,
+            });
+            if ([302, 303].includes(reply.status)) {
+              const target = new URL(reply.headers.get('location'));
+              if (target.origin !== 'https://script.googleusercontent.com') throw new Error('redirect');
+              reply = await fetch(target, { redirect: 'error', signal });
+            }
+            if (!reply.ok) throw new Error('receiver status');
+            const { status } = await reply.json();
+            if (!['enabled', 'paused'].includes(status) ||
+                (ACTION === 'pause' && status !== 'paused') ||
+                (ACTION === 'resume' && status !== 'enabled')) throw new Error('receiver response');
+            console.log('Research receiver: ' + status);
+          }
+          main().catch(() => {
+            console.error('Research receiver unavailable or configuration rejected.');
+            process.exitCode = 1;
+          });
+          NODE
