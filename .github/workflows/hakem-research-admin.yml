@@ -22,7 +22,7 @@ jobs:
         env:
           ACTION: ${{ inputs.action }}
           RESEARCH_URL: ${{ vars.RESEARCH_URL }}
-          RESEARCH_ADMIN_KEY: ${{ secrets.RESEARCH_ADMIN_KEY }}
+          RESEARCH_ADMIN_KEY: ${{ secrets.RESEARCH_RECEIVER_ADMIN_KEY }}
         shell: bash
         run: |
           node <<'NODE'
