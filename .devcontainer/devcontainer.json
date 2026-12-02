@@ -1,0 +1,13 @@
+{
+  "name": "Hakem Zehn operator",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+  "forwardPorts": [8769],
+  "portsAttributes": {
+    "8769": {
+      "label": "Hakem Zehn admin",
+      "onAutoForward": "notify",
+      "requireLocalPort": true
+    }
+  },
+  "postStartCommand": "bash operator/start.sh"
+}

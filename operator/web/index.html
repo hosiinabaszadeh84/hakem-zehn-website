@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>پنل مدیریت | حاکم ذهن</title>
+  <link rel="icon" href="../assets/icon-sm.webp">
+  <link rel="stylesheet" href="panel.css">
+  <script type="module" src="panel.js"></script>
+  <script type="module" src="compose.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">رفتن به محتوای پنل</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../" aria-label="سایت حاکم ذهن">
+        <img src="../assets/icon-sm.webp" width="38" height="38" alt="">
+        <span>حاکم ذهن <small>پنل مدیریت</small></span>
+      </a>
+      <nav aria-label="بخش‌های پنل">
+        <a href="#messages">پیام‌ها</a>
+        <a href="#rules">خودکار</a>
+        <a href="#release">به‌روزرسانی</a>
+        <a href="#data">پژوهش</a>
+        <form action="/logout" method="post"><button class="text-link" type="submit">خروج</button></form>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="intro-grid" aria-label="مرور پنل">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>پنل مدیریت</h1>
+          <p>اعلان بفرست، پیام‌های خودکار را تنظیم کن و نسخهٔ جدید مایکت را به کاربران معرفی کن.</p>
+          <a class="button primary" href="#messages">نوشتن پیام <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <section class="panel source" aria-labelledby="sheet-heading">
+        <div class="panel-header">
+          <img class="square-icon" src="sheets.svg" alt="" width="42" height="42">
+          <div>
+            <h2 id="sheet-heading">شیت خصوصی پژوهش</h2>
+            <p id="sheet-status">لینک شیت برای این مرورگر تنظیم نشده.</p>
+          </div>
+        </div>
+        <p>گوگل دسترسی به شیت را بر اساس حسابی که وارد آن شده‌ای بررسی می‌کند.</p>
+        <div class="buttons">
+          <a id="sheet-open" class="button secondary" target="_blank" rel="noopener noreferrer" hidden>باز کردن شیت <span aria-hidden="true">↗</span></a>
+          <button id="sheet-settings" class="button quiet" type="button">تنظیم لینک شیت</button>
+        </div>
+      </section>
+    </section>
+
+    <div class="panel operator-state" id="operator-status" role="status">در حال دریافت تنظیمات برنامه…</div>
+
+    <section class="section command-layout" aria-label="مدیریت پیام‌های برنامه">
+      <article class="panel command" id="messages" aria-labelledby="messages-heading">
+        <h2 id="messages-heading">پیام تازه</h2>
+        <p>اعلان گوشی یا بنر داخل برنامه را برای کاربران آماده کن.</p>
+        <form id="message-form" class="operator-form">
+          <div class="fields">
+            <label>نوع پیام<select name="operation"><option value="notification">اعلان گوشی</option><option value="announcement">بنر داخل برنامه</option></select></label>
+            <label id="phase-field">دریافت‌کننده<select name="phase"><option value="0">همهٔ کاربران</option><option value="1">فاز ۱</option><option value="2">فاز ۲</option><option value="3">فاز ۳</option></select></label>
+          </div>
+          <label>عنوان<input name="title" maxlength="90" required></label>
+          <label>متن پیام<textarea name="message" rows="3" maxlength="600" required></textarea></label>
+          <div class="buttons">
+            <button type="submit" class="button primary publish">پیش‌نمایش و انتشار</button>
+            <button type="button" class="button quiet publish" id="stop-message">توقف پیام فعال</button>
+          </div>
+        </form>
+        <p class="hint" id="current-message" aria-live="polite"></p>
+      </article>
+      <article class="panel command" id="release" aria-labelledby="release-heading">
+        <h2 id="release-heading">اعلام به‌روزرسانی</h2>
+        <p>پس از انتشار نسخه در مایکت، پیام آن را به کاربران نسخه‌های قدیمی‌تر نشان بده.</p>
+        <form id="release-form" class="operator-form">
+          <div class="fields">
+            <label>نام نسخه<input name="version_name" dir="ltr" maxlength="30" placeholder="2.0.0" required></label>
+            <label>کد نسخه<input name="version_code" dir="ltr" inputmode="numeric" pattern="[0-9۰-۹٠-٩]{1,10}" required></label>
+          </div>
+          <label>عنوان<input name="title" maxlength="90" value="نسخهٔ جدید حاکم ذهن آماده است" required></label>
+          <label>متن پیام<textarea name="message" rows="3" maxlength="600" required></textarea></label>
+          <div class="buttons">
+            <button type="submit" class="button primary publish">پیش‌نمایش و انتشار</button>
+            <button type="button" class="button quiet publish" id="stop-release">توقف پیام به‌روزرسانی</button>
+          </div>
+        </form>
+        <p class="hint" id="current-release" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <section class="section panel command" id="rules" aria-labelledby="rules-heading">
+      <div class="section-heading">
+        <div><h2 id="rules-heading">موتور اعلان خودکار</h2><p>زمان یا شرط دریافت هر پیام را مشخص کن. شرط‌ها روی گوشی بررسی می‌شوند.</p></div>
+        <button class="button primary publish" id="add-rule" type="button">قاعدهٔ تازه</button>
+      </div>
+      <div id="rule-list" class="rule-list"></div>
+    </section>
+
+    <section class="section" id="controls" aria-labelledby="controls-heading">
+      <div class="section-heading">
+        <h2 id="controls-heading">کنترل‌های برنامه</h2>
+        <button id="refresh-runs" class="button quiet compact" type="button">تازه‌سازی وضعیت</button>
+      </div>
+      <div class="controls-grid">
+        <article class="panel control">
+          <div class="panel-header">
+            <img class="square-icon" src="activity.svg" alt="" width="42" height="42">
+            <div><h3>دریافت پژوهش</h3><p>بررسی وضعیت، توقف یا فعال‌سازی ارسال</p></div>
+          </div>
+          <p id="research-run" class="run" role="status">در حال بررسی آخرین اجرای گیت‌هاب…</p>
+          <div class="buttons">
+            <button class="button secondary publish" data-research="status" type="button">بررسی اتصال</button>
+            <button class="button quiet publish" data-research="pause" type="button">توقف دریافت</button>
+            <button class="button quiet publish" data-research="resume" type="button">فعال‌سازی دریافت</button>
+            <a id="research-last" class="text-link" target="_blank" rel="noopener noreferrer" hidden>جزئیات آخرین اجرا</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section panel data-panel" id="data" aria-labelledby="data-heading">
+      <div class="section-heading data-heading">
+        <div>
+          <h2 id="data-heading">داده‌های پژوهش</h2>
+          <p>خروجی CSV شیت را انتخاب کن تا جدول و نمودار همین‌جا نمایش داده شوند.</p>
+        </div>
+        <div class="buttons">
+          <a id="sheet-download" class="button quiet" target="_blank" rel="noopener noreferrer" hidden>دانلود CSV از شیت <span aria-hidden="true">↗</span></a>
+          <button id="import-button" class="button primary" type="button">انتخاب فایل CSV <span aria-hidden="true">↑</span></button>
+          <input id="import-file" type="file" accept=".csv,text/csv" tabindex="-1" hidden>
+        </div>
+      </div>
+      <p id="import-message" class="import-message" role="status" hidden></p>
+      <div id="empty-data" class="empty">
+        <img class="empty-icon" src="activity.svg" alt="" width="39" height="39">
+        <h3>هنوز فایلی انتخاب نشده</h3>
+        <p>فایل فقط در این تب خوانده می‌شود و برای نمایش جدول به جایی ارسال نمی‌شود.</p>
+      </div>
+      <div id="results" hidden>
+        <div class="filter-row">
+          <label>نوع رخداد
+            <select id="kind-filter"><option value="">همهٔ رخدادها</option></select>
+          </label>
+          <label>دستهٔ محرک
+            <select id="trigger-filter"><option value="">همهٔ دسته‌ها</option></select>
+          </label>
+          <button id="clear-data" class="button quiet compact" type="button">پاک‌کردن فایل از پنل</button>
+        </div>
+        <dl class="stats">
+          <div><dt>تعداد ثبت‌ها</dt><dd id="total-count">—</dd></div>
+          <div><dt>شناسه‌های پژوهشی یکتا</dt><dd id="participant-count">—</dd></div>
+          <div><dt>میانگین شدت از ۱۰</dt><dd id="intensity-average">—</dd></div>
+        </dl>
+        <div class="chart">
+          <h3>توزیع نوع رخداد</h3>
+          <ul id="chart-bars" class="bars"></ul>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="جدول ثبت‌های پژوهش">
+          <table>
+            <caption>جزئیات ثبت‌های پژوهش</caption>
+            <thead><tr><th scope="col">روز مسیر</th><th scope="col">نوع رخداد</th><th scope="col">دستهٔ محرک</th><th scope="col">شدت</th><th scope="col">شناسهٔ پژوهشی</th><th scope="col">کد ثبت</th></tr></thead>
+            <tbody id="record-rows"></tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <button id="page-prev" class="button quiet compact" type="button">قبلی</button>
+          <span id="page-label" role="status"></span>
+          <button id="page-next" class="button quiet compact" type="button">بعدی</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="sheet-dialog" aria-labelledby="sheet-dialog-title">
+    <form id="sheet-form">
+      <div class="section-heading">
+        <h2 id="sheet-dialog-title">لینک شیت خصوصی</h2>
+        <button id="sheet-cancel" class="button quiet compact" aria-label="بستن" type="button">×</button>
+      </div>
+      <label for="sheet-link-input">آدرس شیت در Google Sheets</label>
+      <input id="sheet-link-input" type="url" dir="ltr" spellcheck="false" autocomplete="off" placeholder="https://docs.google.com/spreadsheets/d/…" required>
+      <p id="sheet-error" class="danger" role="alert" hidden></p>
+      <label class="remember"><input id="sheet-remember" type="checkbox"> لینک در این مرورگر ذخیره شود</label>
+      <div class="buttons">
+        <button class="button primary" type="submit">ذخیرهٔ لینک</button>
+        <button id="sheet-remove" class="button quiet" type="button">حذف لینک</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="rule-dialog" aria-labelledby="rule-dialog-title">
+    <form id="rule-form" class="operator-form">
+      <div class="section-heading">
+        <h2 id="rule-dialog-title">قاعدهٔ اعلان</h2>
+        <button id="rule-close" class="button quiet compact" aria-label="بستن" type="button">×</button>
+      </div>
+      <label>شرط دریافت
+        <select name="trigger"><option value="daily">هر روز</option><option value="inactivity">پس از غیبت از برنامه</option><option value="event">پس از ثبت رخداد</option></select>
+      </label>
+      <label data-trigger="daily">ساعت محلی گوشی<input type="time" name="daily_time" value="19:00" required></label>
+      <label data-trigger="inactivity" hidden>تعداد روزهای غیبت<input type="number" name="inactive_days" min="1" max="90" value="3" disabled required></label>
+      <label data-trigger="event" hidden>نوع رخداد<select name="event_kind" disabled required>
+        <option value="CONTEXT_REPORTED">گزارش موقعیت</option><option value="URGE">وسوسه</option>
+        <option value="TRIGGER_ENCOUNTERED">برخورد با محرک</option><option value="NEAR_SLIP">نزدیک به لغزش</option>
+        <option value="RESISTED_PRESSURE">مقاومت در برابر فشار</option><option value="LAPSE">لغزش</option>
+      </select></label>
+      <div class="fields">
+        <label>شروع اختیاری<input type="datetime-local" name="starts_at" dir="ltr"></label>
+        <label>پایان اختیاری<input type="datetime-local" name="expires_at" dir="ltr"></label>
+      </div>
+      <label>عنوان<input name="title" maxlength="90" required></label>
+      <label>متن پیام<textarea name="message" rows="3" maxlength="600" required></textarea></label>
+      <p class="hint">پیش‌فرض هر قاعده ۳۰ روز است. متن پیام را عمومی بنویس و اطلاعات شخصی در آن وارد نکن.</p>
+      <button class="button primary" type="submit">پیش‌نمایش قاعده</button>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <div class="section-heading">
+      <h2 id="confirm-title">تأیید تغییر</h2>
+      <button class="button quiet compact" type="button" id="confirm-close" aria-label="بستن">×</button>
+    </div>
+    <div id="confirm-preview" class="preview-content"></div>
+    <div class="buttons">
+      <button class="button primary" type="button" id="confirm-publish">ثبت تغییر</button>
+      <button class="button quiet" type="button" id="confirm-cancel">انصراف</button>
+    </div>
+    <p class="danger" id="confirm-error" role="alert" hidden></p>
+  </dialog>
+</body>
+</html>
