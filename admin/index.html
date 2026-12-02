@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>پنل مدیریت | حاکم ذهن</title>
+  <link rel="icon" href="../assets/icon-sm.webp">
+  <link rel="stylesheet" href="panel.css">
+  <script type="module" src="panel.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">رفتن به محتوای پنل</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="../" aria-label="سایت حاکم ذهن">
+        <img src="../assets/icon-sm.webp" width="38" height="38" alt="">
+        <span>حاکم ذهن <small>پنل مدیریت</small></span>
+      </a>
+      <nav aria-label="بخش‌های پنل">
+        <a href="#controls">کنترل‌ها</a>
+        <a href="#data">داده‌های پژوهش</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+    <section class="intro-grid" aria-label="مرور پنل">
+      <div class="hero">
+        <div class="hero-copy">
+          <h1>پنل مدیریت</h1>
+          <p>وضعیت ارسال پژوهش را بررسی کن، به شیت خصوصی برو و پیام‌های برنامه را مدیریت کن.</p>
+          <a class="button primary" href="#data">مشاهدهٔ داده‌های پژوهش <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <section class="panel source" aria-labelledby="sheet-heading">
+        <div class="panel-header">
+          <img class="square-icon" src="sheets.svg" alt="" width="42" height="42">
+          <div>
+            <h2 id="sheet-heading">شیت خصوصی پژوهش</h2>
+            <p id="sheet-status">لینک شیت برای این مرورگر تنظیم نشده.</p>
+          </div>
+        </div>
+        <p>گوگل دسترسی به شیت را بر اساس حسابی که وارد آن شده‌ای بررسی می‌کند.</p>
+        <div class="buttons">
+          <a id="sheet-open" class="button secondary" target="_blank" rel="noopener noreferrer" hidden>باز کردن شیت <span aria-hidden="true">↗</span></a>
+          <button id="sheet-settings" class="button quiet" type="button">تنظیم لینک شیت</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="section" id="controls" aria-labelledby="controls-heading">
+      <div class="section-heading">
+        <h2 id="controls-heading">کنترل‌های برنامه</h2>
+        <button id="refresh-runs" class="button quiet compact" type="button">تازه‌سازی وضعیت</button>
+      </div>
+      <div class="controls-grid">
+        <article class="panel control">
+          <div class="panel-header">
+            <img class="square-icon" src="activity.svg" alt="" width="42" height="42">
+            <div><h3>دریافت پژوهش</h3><p>بررسی وضعیت، توقف یا فعال‌سازی ارسال</p></div>
+          </div>
+          <p id="research-run" class="run" role="status">در حال بررسی آخرین اجرای گیت‌هاب…</p>
+          <div class="buttons">
+            <a class="button secondary" href="https://github.com/hosiinabaszadeh84/hakem-zehn-website/actions/workflows/hakem-research-admin.yml" target="_blank" rel="noopener noreferrer">مدیریت دریافت <span aria-hidden="true">↗</span></a>
+            <a id="research-last" class="text-link" target="_blank" rel="noopener noreferrer" hidden>جزئیات آخرین اجرا</a>
+          </div>
+        </article>
+        <article class="panel control">
+          <div class="panel-header">
+            <img class="square-icon accent-warm" src="bell.svg" alt="" width="42" height="42">
+            <div><h3>اعلان و به‌روزرسانی</h3><p>انتشار پیام، اعلان یا پیام نسخهٔ جدید</p></div>
+          </div>
+          <p id="notice-run" class="run" role="status">در حال بررسی آخرین اجرای گیت‌هاب…</p>
+          <div class="buttons">
+            <a class="button secondary" href="https://github.com/hosiinabaszadeh84/hakem-zehn-website/actions/workflows/hakem-cloud-admin.yml" target="_blank" rel="noopener noreferrer">مدیریت پیام‌ها <span aria-hidden="true">↗</span></a>
+            <a id="notice-last" class="text-link" target="_blank" rel="noopener noreferrer" hidden>جزئیات آخرین اجرا</a>
+          </div>
+        </article>
+      </div>
+      <p class="hint">فرمان‌ها در GitHub Actions و پس از ورود با حساب دارای دسترسی اجرا می‌شوند.</p>
+    </section>
+
+    <section class="section panel data-panel" id="data" aria-labelledby="data-heading">
+      <div class="section-heading data-heading">
+        <div>
+          <h2 id="data-heading">داده‌های پژوهش</h2>
+          <p>خروجی CSV شیت را انتخاب کن تا جدول و نمودار همین‌جا نمایش داده شوند.</p>
+        </div>
+        <div class="buttons">
+          <a id="sheet-download" class="button quiet" target="_blank" rel="noopener noreferrer" hidden>دانلود CSV از شیت <span aria-hidden="true">↗</span></a>
+          <button id="import-button" class="button primary" type="button">انتخاب فایل CSV <span aria-hidden="true">↑</span></button>
+          <input id="import-file" type="file" accept=".csv,text/csv" tabindex="-1" hidden>
+        </div>
+      </div>
+      <p id="import-message" class="import-message" role="status" hidden></p>
+      <div id="empty-data" class="empty">
+        <img class="empty-icon" src="activity.svg" alt="" width="39" height="39">
+        <h3>هنوز فایلی انتخاب نشده</h3>
+        <p>فایل فقط در این تب خوانده می‌شود و برای نمایش جدول به جایی ارسال نمی‌شود.</p>
+      </div>
+      <div id="results" hidden>
+        <div class="filter-row">
+          <label>نوع رخداد
+            <select id="kind-filter"><option value="">همهٔ رخدادها</option></select>
+          </label>
+          <label>دستهٔ محرک
+            <select id="trigger-filter"><option value="">همهٔ دسته‌ها</option></select>
+          </label>
+          <button id="clear-data" class="button quiet compact" type="button">پاک‌کردن فایل از پنل</button>
+        </div>
+        <dl class="stats">
+          <div><dt>تعداد ثبت‌ها</dt><dd id="total-count">—</dd></div>
+          <div><dt>شناسه‌های پژوهشی یکتا</dt><dd id="participant-count">—</dd></div>
+          <div><dt>میانگین شدت از ۱۰</dt><dd id="intensity-average">—</dd></div>
+        </dl>
+        <div class="chart">
+          <h3>توزیع نوع رخداد</h3>
+          <ul id="chart-bars" class="bars"></ul>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="جدول ثبت‌های پژوهش">
+          <table>
+            <caption>جزئیات ثبت‌های پژوهش</caption>
+            <thead><tr><th scope="col">روز مسیر</th><th scope="col">نوع رخداد</th><th scope="col">دستهٔ محرک</th><th scope="col">شدت</th><th scope="col">شناسهٔ پژوهشی</th><th scope="col">کد ثبت</th></tr></thead>
+            <tbody id="record-rows"></tbody>
+          </table>
+        </div>
+        <div class="pager">
+          <button id="page-prev" class="button quiet compact" type="button">قبلی</button>
+          <span id="page-label" role="status"></span>
+          <button id="page-next" class="button quiet compact" type="button">بعدی</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="sheet-dialog" aria-labelledby="sheet-dialog-title">
+    <form id="sheet-form">
+      <div class="section-heading">
+        <h2 id="sheet-dialog-title">لینک شیت خصوصی</h2>
+        <button id="sheet-cancel" class="button quiet compact" aria-label="بستن" type="button">×</button>
+      </div>
+      <label for="sheet-link-input">آدرس شیت در Google Sheets</label>
+      <input id="sheet-link-input" type="url" dir="ltr" spellcheck="false" autocomplete="off" placeholder="https://docs.google.com/spreadsheets/d/…" required>
+      <p id="sheet-error" class="danger" role="alert" hidden></p>
+      <label class="remember"><input id="sheet-remember" type="checkbox"> لینک در این مرورگر ذخیره شود</label>
+      <div class="buttons">
+        <button class="button primary" type="submit">ذخیرهٔ لینک</button>
+        <button id="sheet-remove" class="button quiet" type="button">حذف لینک</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
