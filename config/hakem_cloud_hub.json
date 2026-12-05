@@ -1,8 +1,18 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-12-05T11:54:04.823674+00:00",
+  "last_updated": "2026-12-05T12:41:04.187400+00:00",
   "update": null,
   "announcements": [
+    {
+      "id": "broadcast:github-1796471644823674",
+      "active": true,
+      "priority": 1,
+      "type": "info",
+      "title": "111",
+      "message": "تو میتونی رفیق",
+      "dismissible": true,
+      "expires_at": "2026-12-07T11:54:04.823674+00:00"
+    },
     {
       "id": "welcome_announcement_1",
       "active": false,
@@ -27,7 +37,8 @@
     "body_friendly": "تو میتونی رفیق",
     "body_discreet": "یک پیام تازه در حاکم ذهن داری.",
     "target_phase": 0,
-    "expires_at": "2026-12-07T11:54:04.823674+00:00"
+    "expires_at": "2026-12-07T11:54:04.823674+00:00",
+    "show_in_app": true
   },
   "community_pulse": {
     "active": true,

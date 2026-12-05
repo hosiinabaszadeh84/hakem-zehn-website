@@ -6,6 +6,29 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 
+def set_broadcast_banner(config, enabled):
+    """Mirror an unrestricted broadcast for dashboards that only read announcements."""
+    broadcast = config.get("broadcast_notification")
+    if broadcast:
+        broadcast["show_in_app"] = enabled
+    announcements = [
+        entry for entry in config.get("announcements", [])
+        if not str(entry.get("id", "")).startswith("broadcast:")
+    ]
+    if (enabled and broadcast and broadcast.get("active") and broadcast.get("id")
+            and broadcast.get("target_phase", 0) == 0
+            and all(broadcast.get(key) is None for key in ("min_version_code", "max_version_code", "starts_at"))):
+        banner = dict(
+            id=f"broadcast:{broadcast['id']}", active=True, priority=1, type="info",
+            title=broadcast["title"], message=broadcast["body_friendly"], dismissible=True,
+        )
+        for key in ("expires_at", "action_label", "action_target"):
+            if broadcast.get(key) is not None:
+                banner[key] = broadcast[key]
+        announcements.insert(0, banner)
+    config["announcements"] = announcements
+
+
 def required(values, key, limit):
     value = values.get(key, "").strip()
     if not value or len(value) > limit:
@@ -19,10 +42,13 @@ def update_config(config, values, now):
     operation = values.get("HUB_OPERATION")
     if operation == "stop_notification":
         config["broadcast_notification"] = {**(config.get("broadcast_notification") or {}), "active": False}
+        set_broadcast_banner(config, False)
     elif operation == "stop_announcement":
         config["announcements"] = [
             {**entry, "active": False} for entry in config.get("announcements", [])
         ]
+        if config.get("broadcast_notification"):
+            config["broadcast_notification"]["show_in_app"] = False
     elif operation == "stop_update":
         config["update"] = None
     else:
@@ -41,6 +67,7 @@ def update_config(config, values, now):
                 body_discreet="یک پیام تازه در حاکم ذهن داری.", target_phase=int(phase),
                 expires_at=(now + timedelta(days=2)).isoformat(),
             )
+            set_broadcast_banner(config, True)
         elif operation == "announcement":
             previous = [entry for entry in config.get("announcements", []) if entry.get("id") != identifier]
             config["announcements"] = [dict(
