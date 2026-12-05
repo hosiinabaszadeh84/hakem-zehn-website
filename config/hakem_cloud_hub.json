@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-12-05T11:50:24.103896+00:00",
+  "last_updated": "2026-12-05T11:54:04.823674+00:00",
   "update": null,
   "announcements": [
     {
@@ -21,13 +21,13 @@
     "source": "پیام آرامش و هوشیاری"
   },
   "broadcast_notification": {
-    "id": "github-1796471424103896",
+    "id": "github-1796471644823674",
     "active": true,
     "title": "111",
     "body_friendly": "تو میتونی رفیق",
     "body_discreet": "یک پیام تازه در حاکم ذهن داری.",
     "target_phase": 0,
-    "expires_at": "2026-12-07T11:50:24.103896+00:00"
+    "expires_at": "2026-12-07T11:54:04.823674+00:00"
   },
   "community_pulse": {
     "active": true,
