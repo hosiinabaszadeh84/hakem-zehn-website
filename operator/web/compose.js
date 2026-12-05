@@ -8,8 +8,8 @@ const status = byId("operator-status");
 const date = new Intl.DateTimeFormat("fa-IR", { dateStyle: "medium", timeStyle: "short" });
 const number = new Intl.NumberFormat("fa-IR");
 const labels = {
-  notification: "انتشار اعلان گوشی", announcement: "انتشار بنر برنامه", update: "اعلام نسخهٔ جدید",
-  stop_notification: "توقف اعلان گوشی", stop_announcement: "توقف همهٔ بنرها",
+  notification: "انتشار اعلان گوشی و داشبورد", announcement: "انتشار بنر برنامه", update: "اعلام نسخهٔ جدید",
+  stop_notification: "توقف اعلان گوشی و بنر آن", stop_announcement: "توقف همهٔ بنرها",
   stop_update: "توقف اعلام نسخه", save_rule: "ثبت قاعدهٔ اعلان", toggle_rule: "تغییر وضعیت قاعده",
   delete_rule: "حذف قاعده", status: "بررسی اتصال پژوهش", pause: "توقف دریافت پژوهش", resume: "فعال‌سازی دریافت پژوهش",
 };
@@ -58,6 +58,7 @@ function showMessageState() {
   const mode = messageForm.elements.operation.value;
   const notification = mode === "notification";
   byId("phase-field").hidden = !notification;
+  byId("phase-compatibility").hidden = !notification || messageForm.elements.phase.value === "0";
   const config = state?.config;
   const active = notification ? config?.broadcast_notification : config?.announcements?.find(isActive);
   byId("current-message").textContent = isActive(active) ? "پیام فعال «" + active.title + "»" : "پیام فعالی برای این نوع وجود ندارد.";
@@ -202,6 +203,7 @@ function editRule(rule) {
 }
 
 messageForm.elements.operation.addEventListener("change", showMessageState);
+messageForm.elements.phase.addEventListener("change", showMessageState);
 messageForm.addEventListener("submit", event => { event.preventDefault(); openPreview(valuesFrom(messageForm)); });
 releaseForm.addEventListener("submit", event => { event.preventDefault(); openPreview({ ...valuesFrom(releaseForm), operation: "update" }); });
 byId("stop-message").addEventListener("click", () => openPreview({ operation: "stop_" + messageForm.elements.operation.value }));

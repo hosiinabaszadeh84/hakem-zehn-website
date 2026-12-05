@@ -58,12 +58,13 @@
     <section class="section command-layout" aria-label="مدیریت پیام‌های برنامه">
       <article class="panel command" id="messages" aria-labelledby="messages-heading">
         <h2 id="messages-heading">پیام تازه</h2>
-        <p>اعلان گوشی یا بنر داخل برنامه را برای کاربران آماده کن.</p>
+        <p>اعلان را در نوار گوشی و روی داشبورد برنامه نمایش بده، یا فقط یک بنر داخل برنامه بساز.</p>
         <form id="message-form" class="operator-form">
           <div class="fields">
-            <label>نوع پیام<select name="operation"><option value="notification">اعلان گوشی</option><option value="announcement">بنر داخل برنامه</option></select></label>
+            <label>نوع پیام<select name="operation"><option value="notification">اعلان گوشی و داشبورد</option><option value="announcement">فقط بنر داخل برنامه</option></select></label>
             <label id="phase-field">دریافت‌کننده<select name="phase"><option value="0">همهٔ کاربران</option><option value="1">فاز ۱</option><option value="2">فاز ۲</option><option value="3">فاز ۳</option></select></label>
           </div>
+          <p class="hint" id="phase-compatibility" hidden>در نسخهٔ ۱.۹.۶، پیام فاز مشخص در نوار اعلان گوشی نمایش داده می‌شود. بنر فاز مشخص به نسخه‌ای نیاز دارد که فاز را در داشبورد بررسی کند.</p>
           <label>عنوان<input name="title" maxlength="90" required></label>
           <label>متن پیام<textarea name="message" rows="3" maxlength="600" required></textarea></label>
           <div class="buttons">
