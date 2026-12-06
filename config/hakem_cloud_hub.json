@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-12-06T07:34:19.270096+00:00",
+  "last_updated": "2026-12-06T07:34:34.986196+00:00",
   "update": null,
   "announcements": [
     {
       "id": "welcome_announcement_1",
-      "active": false,
+      "active": true,
       "priority": 1,
       "type": "info",
       "title": "حاکمیت ذهن آنلاین شد",
