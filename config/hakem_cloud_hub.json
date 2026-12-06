@@ -1,18 +1,8 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-12-06T07:34:08.898450+00:00",
+  "last_updated": "2026-12-06T07:34:19.270096+00:00",
   "update": null,
   "announcements": [
-    {
-      "id": "broadcast:github-1796471644823674",
-      "active": false,
-      "priority": 1,
-      "type": "info",
-      "title": "111",
-      "message": "تو میتونی رفیق",
-      "dismissible": true,
-      "expires_at": "2026-12-07T11:54:04.823674+00:00"
-    },
     {
       "id": "welcome_announcement_1",
       "active": false,
