@@ -1,8 +1,20 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-12-05T12:41:04.187400+00:00",
+  "last_updated": "2026-12-06T07:32:53.085575+00:00",
   "update": null,
   "announcements": [
+    {
+      "id": "github-1796542373085575",
+      "active": true,
+      "priority": 1,
+      "type": "info",
+      "title": "فصل امروزت را بخوان",
+      "message": "خواندن چند خط آگاهانه، مسیر ذهن را از واکنش خودکار به انتخاب آگاهانه برمی‌گرداند.",
+      "dismissible": true,
+      "expires_at": "2026-12-13T07:32:53.085575+00:00",
+      "action_label": "ادامهٔ مطالعهٔ امروز",
+      "action_target": "journey"
+    },
     {
       "id": "broadcast:github-1796471644823674",
       "active": true,
