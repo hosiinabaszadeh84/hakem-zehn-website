@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-12-07T05:00:35.785732+00:00",
+  "last_updated": "2026-12-07T05:11:30.712298+00:00",
   "update": {
-    "latest_version_code": 2,
-    "latest_version_name": "2",
+    "latest_version_code": 121,
+    "latest_version_name": "2.0.0",
     "min_supported_version_code": 0,
     "force_update": false,
     "title": "نسخهٔ تازهٔ حاکم ذهن آماده است",
@@ -17,6 +17,19 @@
     ]
   },
   "announcements": [
+    {
+      "id": "update-121",
+      "active": true,
+      "priority": 8,
+      "type": "info",
+      "title": "نسخهٔ تازهٔ حاکم ذهن آماده است",
+      "message": "امکانات تازه و بهبودهای رادار و اعلان‌های هوشمند در مایکت منتشر شدند.",
+      "dismissible": true,
+      "expires_at": "2027-01-06T05:11:30.712298+00:00",
+      "max_version_code": 120,
+      "action_label": "بروزرسانی در مایکت",
+      "action_target": "https://myket.ir/app/ir.hakemzehn.app"
+    },
     {
       "id": "update-2",
       "active": true,
