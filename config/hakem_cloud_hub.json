@@ -1,20 +1,8 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-12-07T04:57:40.646087+00:00",
+  "last_updated": "2026-12-07T04:58:01.447835+00:00",
   "update": null,
-  "announcements": [
-    {
-      "id": "welcome_announcement_1",
-      "active": true,
-      "priority": 1,
-      "type": "info",
-      "title": "حاکمیت ذهن آنلاین شد",
-      "message": "از این پس پیام‌ها، راهنماها و مقالات پژوهشی جدید بدون نیاز به دانلود کل برنامه مستقیماً در اختیار شما قرار می‌گیرد.",
-      "action_label": "اطلاعات بیشتر",
-      "action_target": "https://myket.ir/app/ir.hakemzehn.app",
-      "dismissible": true
-    }
-  ],
+  "announcements": [],
   "daily_wisdom": {
     "active": true,
     "quote": "پیروزی واقعی غلبه بر خشم، وسوسه و عادت‌های ویرانگر در لحظه تنهایی است.",
