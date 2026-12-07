@@ -1,20 +1,8 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-12-06T07:37:38.593279+00:00",
+  "last_updated": "2026-12-07T04:57:23.938683+00:00",
   "update": null,
   "announcements": [
-    {
-      "id": "github-1796542658593279",
-      "active": true,
-      "priority": 2,
-      "type": "info",
-      "title": "دو دقیقه مکث و آرامش",
-      "message": "اگر سرت شلوغ است یا فشار حس می‌کنی، پیش از هر تصمیم یک چرخهٔ تنفس ۴-۷-۸ را انجام بده.",
-      "dismissible": true,
-      "expires_at": "2026-12-13T07:37:38.593279+00:00",
-      "action_label": "شروع تنفس ۴-۷-۸",
-      "action_target": "breathing"
-    },
     {
       "id": "github-1796542605299555",
       "active": true,
