@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-12-15T04:47:49.281401+00:00",
+  "last_updated": "2026-12-15T04:48:28.132346+00:00",
   "update": {
     "latest_version_code": 121,
     "latest_version_name": "2.0.0",
@@ -16,25 +16,38 @@
       "رفع خطاهای گزارش‌شده و روان‌تر شدن داشبورد"
     ]
   },
-  "announcements": [],
+  "announcements": [
+    {
+      "id": "broadcast:github-1797310108132346",
+      "active": true,
+      "priority": 2,
+      "type": "success",
+      "title": "ریتم امروزت را قفل کن",
+      "message": "کارهای کوچک امروز را یک‌جا نگذار؛ همین حالا نگاهی به گام‌های ریتم و عادت‌هایت بینداز.",
+      "dismissible": true,
+      "expires_at": "2026-12-17T04:48:28.132346+00:00",
+      "action_label": "بررسی ریتم امروز",
+      "action_target": "rhythm"
+    }
+  ],
   "daily_wisdom": {
     "active": true,
     "quote": "پیروزی واقعی غلبه بر خشم، وسوسه و عادت‌های ویرانگر در لحظه تنهایی است.",
     "source": "پیام آرامش و هوشیاری"
   },
   "broadcast_notification": {
-    "id": "github-1796645529927395",
+    "id": "github-1797310108132346",
     "active": true,
-    "title": "ساعت‌های حساس شبانه",
-    "body_friendly": "اگر تنها مانده‌ای یا وسوسه نزدیک شده، گوشی را کنار بگذار و جعبه‌ابزار SOS را باز کن.",
-    "body_discreet": "یک پیام تازه در حاکم ذهن داری.",
-    "target_phase": 1,
-    "expires_at": "2026-12-09T12:12:09.927395+00:00",
+    "title": "ریتم امروزت را قفل کن",
+    "body_friendly": "کارهای کوچک امروز را یک‌جا نگذار؛ همین حالا نگاهی به گام‌های ریتم و عادت‌هایت بینداز.",
+    "body_discreet": "یک پیام جدید در حاکم ذهن داری.",
+    "target_phase": 0,
+    "expires_at": "2026-12-17T04:48:28.132346+00:00",
     "show_in_app": true,
-    "banner_type": "warning",
-    "priority": 3,
-    "action_label": "باز کردن جعبه‌ابزار SOS",
-    "action_target": "sos"
+    "banner_type": "success",
+    "priority": 2,
+    "action_label": "بررسی ریتم امروز",
+    "action_target": "rhythm"
   },
   "community_pulse": {
     "active": true,
@@ -49,31 +62,18 @@
   },
   "broadcast_queue": [
     {
-      "id": "github-1796645529927395",
+      "id": "github-1797310108132346",
       "active": true,
-      "title": "ساعت‌های حساس شبانه",
-      "body_friendly": "اگر تنها مانده‌ای یا وسوسه نزدیک شده، گوشی را کنار بگذار و جعبه‌ابزار SOS را باز کن.",
-      "body_discreet": "یک پیام تازه در حاکم ذهن داری.",
-      "target_phase": 1,
-      "expires_at": "2026-12-09T12:12:09.927395+00:00",
-      "show_in_app": true,
-      "banner_type": "warning",
-      "priority": 3,
-      "action_label": "باز کردن جعبه‌ابزار SOS",
-      "action_target": "sos"
-    },
-    {
-      "id": "github-179661951317481",
-      "active": true,
-      "title": "دو دقیقه مکث و آرامش",
-      "body_friendly": "اگر سرت شلوغ است یا فشار حس می‌کنی، پیش از هر تصمیم یک چرخهٔ تنفس ۴-۷-۸ را انجام بده.",
-      "body_discreet": "یک یادآوری آرام در حاکم ذهن داری.",
+      "title": "ریتم امروزت را قفل کن",
+      "body_friendly": "کارهای کوچک امروز را یک‌جا نگذار؛ همین حالا نگاهی به گام‌های ریتم و عادت‌هایت بینداز.",
+      "body_discreet": "یک پیام جدید در حاکم ذهن داری.",
       "target_phase": 0,
-      "expires_at": "2026-12-09T04:58:33.174810+00:00",
+      "expires_at": "2026-12-17T04:48:28.132346+00:00",
       "show_in_app": true,
+      "banner_type": "success",
       "priority": 2,
-      "action_label": "شروع تنفس ۴-۷-۸",
-      "action_target": "breathing"
+      "action_label": "بررسی ریتم امروز",
+      "action_target": "rhythm"
     }
   ]
 }
