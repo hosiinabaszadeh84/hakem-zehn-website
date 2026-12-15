@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-12-15T04:48:28.132346+00:00",
+  "last_updated": "2026-12-15T04:50:01.446796+00:00",
   "update": {
     "latest_version_code": 121,
     "latest_version_name": "2.0.0",
@@ -16,20 +16,7 @@
       "رفع خطاهای گزارش‌شده و روان‌تر شدن داشبورد"
     ]
   },
-  "announcements": [
-    {
-      "id": "broadcast:github-1797310108132346",
-      "active": true,
-      "priority": 2,
-      "type": "success",
-      "title": "ریتم امروزت را قفل کن",
-      "message": "کارهای کوچک امروز را یک‌جا نگذار؛ همین حالا نگاهی به گام‌های ریتم و عادت‌هایت بینداز.",
-      "dismissible": true,
-      "expires_at": "2026-12-17T04:48:28.132346+00:00",
-      "action_label": "بررسی ریتم امروز",
-      "action_target": "rhythm"
-    }
-  ],
+  "announcements": [],
   "daily_wisdom": {
     "active": true,
     "quote": "پیروزی واقعی غلبه بر خشم، وسوسه و عادت‌های ویرانگر در لحظه تنهایی است.",
@@ -37,13 +24,13 @@
   },
   "broadcast_notification": {
     "id": "github-1797310108132346",
-    "active": true,
+    "active": false,
     "title": "ریتم امروزت را قفل کن",
     "body_friendly": "کارهای کوچک امروز را یک‌جا نگذار؛ همین حالا نگاهی به گام‌های ریتم و عادت‌هایت بینداز.",
     "body_discreet": "یک پیام جدید در حاکم ذهن داری.",
     "target_phase": 0,
     "expires_at": "2026-12-17T04:48:28.132346+00:00",
-    "show_in_app": true,
+    "show_in_app": false,
     "banner_type": "success",
     "priority": 2,
     "action_label": "بررسی ریتم امروز",
@@ -60,20 +47,5 @@
     "ingest_endpoint": "https://script.google.com/macros/s/AKfycbzADq6Q8fhJrzAvYIWP9vKNUyMP1xeQi7YWUkg9Fx_Dy9IFjG8bQhj_8SIxJ9jwzNUBpw/exec",
     "batch_interval_days": 1
   },
-  "broadcast_queue": [
-    {
-      "id": "github-1797310108132346",
-      "active": true,
-      "title": "ریتم امروزت را قفل کن",
-      "body_friendly": "کارهای کوچک امروز را یک‌جا نگذار؛ همین حالا نگاهی به گام‌های ریتم و عادت‌هایت بینداز.",
-      "body_discreet": "یک پیام جدید در حاکم ذهن داری.",
-      "target_phase": 0,
-      "expires_at": "2026-12-17T04:48:28.132346+00:00",
-      "show_in_app": true,
-      "banner_type": "success",
-      "priority": 2,
-      "action_label": "بررسی ریتم امروز",
-      "action_target": "rhythm"
-    }
-  ]
+  "broadcast_queue": []
 }
