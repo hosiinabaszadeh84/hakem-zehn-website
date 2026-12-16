@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-12-16T10:35:31.429026+00:00",
+  "last_updated": "2026-12-16T10:35:49.751296+00:00",
   "update": null,
   "announcements": [],
   "daily_wisdom": {
@@ -46,6 +46,17 @@
       "body_discreet": "یک یادآوری آرام در حاکم ذهن داری.",
       "inactive_days": 2,
       "repeat_days": 5
+    },
+    {
+      "id": "rule-1f44f16d2c25bf2e",
+      "active": true,
+      "trigger": "milestone",
+      "title": "هفتهٔ اول را پشت سر گذاشتی!",
+      "body": "هفت روزِ نخست سخت‌ترین بخش مسیر است. یک یادداشت کوتاه از حست بنویس تا برای روزهای بعد بماند.",
+      "starts_at": "2026-12-16T10:35:49.751296+00:00",
+      "expires_at": "2027-01-15T10:35:49.751296+00:00",
+      "body_discreet": "یک پیام تبریک در حاکم ذهن داری.",
+      "milestone_day": 7
     }
   ]
 }
