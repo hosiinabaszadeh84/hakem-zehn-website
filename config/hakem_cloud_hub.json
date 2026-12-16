@@ -1,21 +1,7 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-12-16T11:07:49.047572+00:00",
-  "update": {
-    "latest_version_code": 19,
-    "latest_version_name": "1.9",
-    "min_supported_version_code": 18,
-    "force_update": false,
-    "title": "نسخهٔ تازهٔ حاکم ذهن آماده است",
-    "message": "امکانات تازه و بهبودهای رادار و اعلان‌های هوشمند در مایکت منتشر شدند.",
-    "market_url": "myket://details?id=ir.hakemzehn.app",
-    "direct_download_url": "https://myket.ir/app/ir.hakemzehn.app",
-    "changelog": [
-      "بهبود خوانایی رادار و کارت بنر زیر رادار",
-      "موتور اعلان هوشمند با پشتیبانی از حالت محرمانه",
-      "رفع خطاهای گزارش‌شده و روان‌تر شدن داشبورد"
-    ]
-  },
+  "last_updated": "2026-12-16T11:07:59.635621+00:00",
+  "update": null,
   "announcements": [],
   "daily_wisdom": {
     "active": true,
