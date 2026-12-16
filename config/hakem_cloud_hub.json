@@ -1,7 +1,24 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-12-16T11:07:59.635621+00:00",
-  "update": null,
+  "last_updated": "2026-12-16T11:10:59.331128+00:00",
+  "update": {
+    "latest_version_code": 19,
+    "latest_version_name": "1.9",
+    "min_supported_version_code": 18,
+    "force_update": false,
+    "title": "✨ حاکم ذهن ۱.۹؛ هوشمندتر از همیشه",
+    "message": "بازطراحی گسترده، تمرین‌های رفتاری اختصاصی و ارتقای سیستم اعلان‌ها",
+    "market_url": "myket://details?id=ir.hakemzehn.app",
+    "direct_download_url": "https://myket.ir/app/ir.hakemzehn.app",
+    "changelog": [
+      "🎨 بازطراحی داشبورد و رادار",
+      "🧠 ۵ مسیر اختصاصی با ۲۰۰ قدم تمرینی",
+      "🔐 تمرین‌های کوتاه و کامل با دفترچه رمزگذاری‌شده",
+      "📝 بازطراحی فرم‌ها و ثبت مستقل دو رفتار",
+      "🔔 اعلان‌های هوشمند، پایدار و محرمانه",
+      "⚡ بهبود عملکرد، پشتیبان‌گیری و رفع اشکالات"
+    ]
+  },
   "announcements": [],
   "daily_wisdom": {
     "active": true,
