@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_updated": "2026-12-16T10:35:06.081008+00:00",
+  "last_updated": "2026-12-16T10:35:31.429026+00:00",
   "update": null,
   "announcements": [],
   "daily_wisdom": {
@@ -33,5 +33,19 @@
     "ingest_endpoint": "https://script.google.com/macros/s/AKfycbzADq6Q8fhJrzAvYIWP9vKNUyMP1xeQi7YWUkg9Fx_Dy9IFjG8bQhj_8SIxJ9jwzNUBpw/exec",
     "batch_interval_days": 1
   },
-  "broadcast_queue": []
+  "broadcast_queue": [],
+  "notification_rules": [
+    {
+      "id": "rule-aaa27162a0ffd8f0",
+      "active": true,
+      "trigger": "inactivity",
+      "title": "دلمون برات تنگ شده رفیق",
+      "body": "دو روز است سر نزده‌ای؛ حتی یک ثبت ۱۰ ثانیه‌ای هم رشته‌ٔ مسیرت را زنده نگه می‌دارد.",
+      "starts_at": "2026-12-16T10:35:31.429026+00:00",
+      "expires_at": "2027-01-15T10:35:31.429026+00:00",
+      "body_discreet": "یک یادآوری آرام در حاکم ذهن داری.",
+      "inactive_days": 2,
+      "repeat_days": 5
+    }
+  ]
 }
